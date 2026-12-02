@@ -1,0 +1,37 @@
+<script src="{{ "js/mermaid.min.js" | relURL }}"></script>
+<script>
+  const drawMermaid = () => {
+    const themeName = () => {
+      const explicit = document.documentElement.getAttribute("data-theme");
+      if (explicit === "dark") return "dark";
+      if (explicit === "light") return "default";
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default";
+    };
+
+    const blocks = () => Array.from(document.querySelectorAll("pre.mermaid"));
+
+    const draw = async () => {
+      for (const node of blocks()) {
+        if (!node.dataset.source) node.dataset.source = node.textContent.trim();
+        node.removeAttribute("data-processed");
+        node.textContent = node.dataset.source;
+      }
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "strict",
+        theme: themeName(),
+        flowchart: { htmlLabels: false, useMaxWidth: true }
+      });
+      await mermaid.run({ nodes: blocks() });
+    };
+
+    draw().catch((error) => console.error(error));
+  };
+
+  drawMermaid();
+
+  new MutationObserver(drawMermaid).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"]
+  });
+</script>

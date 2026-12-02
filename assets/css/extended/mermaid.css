@@ -1,0 +1,12 @@
+.post-content pre.mermaid {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    text-align: center;
+    white-space: normal;
+    background: transparent;
+}
+
+.post-content pre.mermaid svg {
+    max-width: 100%;
+    height: auto;
+}
