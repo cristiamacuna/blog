@@ -1,0 +1,92 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = 'Blog'
+theme = ['PaperMod']
+
+enableRobotsTXT = true
+enableEmoji = true
+pygmentsUseClasses = true
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[minify]
+  disableXML = true
+  minifyOutput = true
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = true
+
+# Embedded media stays local or privacy-enhanced. No analytics service is configured.
+[privacy]
+  [privacy.disqus]
+    disable = true
+  [privacy.googleAnalytics]
+    disable = true
+  [privacy.instagram]
+    disable = true
+    simple = true
+  [privacy.twitter]
+    disable = true
+    enableDNT = true
+    simple = true
+  [privacy.vimeo]
+    disable = true
+    simple = true
+  [privacy.youTube]
+    privacyEnhanced = true
+
+[params]
+  env = 'production'
+  description = 'Notes on cybersecurity, DevOps, containers, and Kubernetes.'
+  keywords = ['cybersecurity', 'devops', 'containers', 'kubernetes']
+  defaultTheme = 'auto'
+  DateFormat = 'January 2, 2006'
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowWordCount = true
+  ShowRssButtonInSectionTermList = true
+  ShowAllPagesInArchive = true
+  ShowToc = true
+  UseHugoToc = true
+  comments = false
+  mainSections = ['posts']
+
+  [params.homeInfoParams]
+    Title = 'Blog'
+    Content = 'Notes on cybersecurity, DevOps, containers, and Kubernetes.'
+
+  [params.assets]
+    disableFingerprinting = false
+
+[[menu.main]]
+  name = 'Posts'
+  url = '/posts/'
+  weight = 1
+
+[[menu.main]]
+  name = 'Archive'
+  url = '/archives/'
+  weight = 2
+
+[[menu.main]]
+  name = 'Tags'
+  url = '/tags/'
+  weight = 3
+
+[[menu.main]]
+  name = 'Search'
+  url = '/search/'
+  weight = 4
