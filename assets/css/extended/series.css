@@ -1,0 +1,34 @@
+.series-nav {
+    margin-bottom: var(--content-gap);
+    padding: 0.8rem 1.2rem 1rem;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+[data-theme="dark"] .series-nav {
+    background: var(--entry);
+}
+
+.series-nav p {
+    margin: 0;
+}
+
+.series-nav ol {
+    margin: 0.6rem 0 0;
+    padding-left: 1.2rem;
+}
+
+.series-nav li {
+    margin: 0.25rem 0;
+}
+
+.series-nav .series-current {
+    font-weight: 600;
+}
+
+.entry-series {
+    margin-top: 6px;
+    color: var(--secondary);
+    font-size: 13px;
+}

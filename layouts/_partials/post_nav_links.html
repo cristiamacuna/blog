@@ -1,0 +1,52 @@
+{{- $terms := .GetTerms "series" }}
+{{- if $terms }}
+{{- $parts := (index $terms 0).Pages.ByDate }}
+{{- $index := -1 }}
+{{- range $i, $p := $parts }}
+  {{- if eq $p.RelPermalink $.RelPermalink }}
+    {{- $index = $i }}
+  {{- end }}
+{{- end }}
+{{- if ge $index 0 }}
+{{- $hasPrev := gt $index 0 }}
+{{- $hasNext := lt (add $index 1) (len $parts) }}
+{{- if or $hasPrev $hasNext }}
+<nav class="paginav">
+  {{- if $hasPrev }}
+  {{- with index $parts (sub $index 1) }}
+  <a class="prev" href="{{ .RelPermalink }}">
+    <span class="title">« Previous</span>
+    <span>{{- .Title -}}</span>
+  </a>
+  {{- end }}
+  {{- end }}
+  {{- if $hasNext }}
+  {{- with index $parts (add $index 1) }}
+  <a class="next" href="{{ .RelPermalink }}">
+    <span class="title">Next »</span>
+    <span>{{- .Title -}}</span>
+  </a>
+  {{- end }}
+  {{- end }}
+</nav>
+{{- end }}
+{{- end }}
+{{- else }}
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- if and (gt (len $pages) 1) (in $pages .) }}
+<nav class="paginav">
+  {{- with $pages.Next . }}
+  <a class="prev" href="{{ .Permalink }}">
+    <span class="title">« {{ i18n "prev_page" }}</span>
+    <span>{{- .Name -}}</span>
+  </a>
+  {{- end }}
+  {{- with $pages.Prev . }}
+  <a class="next" href="{{ .Permalink }}">
+    <span class="title">{{ i18n "next_page" }} »</span>
+    <span>{{- .Name -}}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}
+{{- end }}

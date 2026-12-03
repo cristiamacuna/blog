@@ -1,0 +1,27 @@
+{{- $terms := .GetTerms "series" }}
+{{- if $terms }}
+{{- with index $terms 0 }}
+{{- $term := . }}
+{{- $parts := .Pages.ByDate }}
+{{- $current := 0 }}
+{{- range $i, $p := $parts }}
+  {{- if eq $p.RelPermalink $.RelPermalink }}
+    {{- $current = add $i 1 }}
+  {{- end }}
+{{- end }}
+<nav class="series-nav" aria-label="Series">
+  <p>Part {{ $current }} of {{ len $parts }} in <a href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a></p>
+  <ol>
+    {{- range $parts }}
+    <li{{ if eq .RelPermalink $.RelPermalink }} class="series-current" aria-current="page"{{ end }}>
+      {{- if eq .RelPermalink $.RelPermalink }}
+      {{ .Title }}
+      {{- else }}
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ol>
+</nav>
+{{- end }}
+{{- end }}
