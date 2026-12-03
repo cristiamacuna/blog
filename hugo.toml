@@ -1,6 +1,6 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://blog.cristiamacuna.com/'
 locale = 'en-us'
-title = 'Blog'
+title = 'Cristiam Acuna'
 theme = ['PaperMod']
 
 enableRobotsTXT = true
