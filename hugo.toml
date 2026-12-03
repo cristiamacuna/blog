@@ -70,12 +70,22 @@ pygmentsUseClasses = true
   mainSections = ['posts']
 
   [params.homeInfoParams]
-    Title = 'Blog'
+    Title = 'Cristiam Acuna'
     Content = '''
-Notes on cybersecurity, DevOps, containers, and Kubernetes.
+I work on container security. This site is the homelab I use to break a cluster and fix it.
 
-The [k3s homelab](/series/k3s-homelab/) is a series. Read it from the first part.
+The [k3s homelab](/series/k3s-homelab/) series starts with the load balancer and goes on to storage, GitOps, and hardening. Read it from the first part.
 '''
+
+  [[params.socialIcons]]
+    name = 'linkedin'
+    title = 'LinkedIn'
+    url = 'https://www.linkedin.com/in/cristiam'
+
+  [[params.socialIcons]]
+    name = 'rss'
+    title = 'RSS'
+    url = '/index.xml'
 
   [params.assets]
     disableFingerprinting = false
