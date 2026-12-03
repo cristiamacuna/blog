@@ -72,7 +72,7 @@ pygmentsUseClasses = true
   [params.homeInfoParams]
     Title = 'Cristiam Acuna'
     Content = '''
-I work on container security. This site is the homelab I use to break a cluster and fix it.
+I work in DevSecOps. This site is the homelab I use to break a cluster and fix it.
 
 The [k3s homelab](/series/k3s-homelab/) series starts with the load balancer and goes on to storage, GitOps, and hardening. Read it from the first part.
 '''

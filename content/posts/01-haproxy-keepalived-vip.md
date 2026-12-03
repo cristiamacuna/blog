@@ -11,7 +11,7 @@ series: ["k3s Homelab"]
 
 I didn't want a single load balancer in front of the cluster. If that box died, I'd lose `kubectl`, I couldn't join new nodes, and ingress would disappear with it. So I started this homelab with two load balancers sharing one address.
 
-This is the first post in a series about my [k3s](https://docs.k3s.io/) homelab. It starts with a highly available cluster and goes on to storage, GitOps, observability, and a lot of security hardening. I work as a security engineer focused on container security, and I wanted a cluster I could break, fix, and learn from at home.
+This is the first post in a series about my [k3s](https://docs.k3s.io/) homelab. It starts with a highly available cluster and goes on to storage, GitOps, observability, and a lot of security hardening. I work in DevSecOps, and I wanted a cluster I could break, fix, and learn from at home.
 
 The idea I went with is simple. Two Ubuntu machines both run HAProxy and share one virtual IP, `192.168.100.254` in my lab. One holds the address. The other sits on standby and takes it if the main one goes quiet. That's VRRP, and Keepalived is what implements it.
 
