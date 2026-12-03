@@ -3,17 +3,18 @@ locale = 'en-us'
 title = 'Cristiam Acuna'
 theme = ['PaperMod']
 
-[taxonomies]
-  tag = 'tags'
-  category = 'categories'
-  series = 'series'
-
+# Root settings. Under [taxonomies], Hugo treats each key as a taxonomy.
 enableRobotsTXT = true
 enableEmoji = true
 pygmentsUseClasses = true
 
+[taxonomies]
+  tag = 'tags'
+  series = 'series'
+
 [pagination]
   pagerSize = 10
+  disableAliases = true
 
 [outputs]
   home = ['HTML', 'RSS', 'JSON']
@@ -52,8 +53,9 @@ pygmentsUseClasses = true
 
 [params]
   env = 'production'
-  description = 'Notes on cybersecurity, DevOps, containers, and Kubernetes.'
-  keywords = ['cybersecurity', 'devops', 'containers', 'kubernetes']
+  description = 'DevSecOps notes from a homelab: high availability, k3s, GitOps, and hardening. The series starts at the load balancer.'
+  author = 'Cristiam Acuna'
+  keywords = ['devsecops', 'k3s', 'kubernetes', 'homelab']
   defaultTheme = 'auto'
   DateFormat = 'January 2, 2006'
   ShowReadingTime = true
@@ -87,8 +89,13 @@ The [k3s homelab](/series/k3s-homelab/) series starts with the load balancer and
     title = 'RSS'
     url = '/index.xml'
 
+  [params.schema]
+    publisherType = 'Person'
+    sameAs = ['https://www.linkedin.com/in/cristiam']
+
   [params.assets]
     disableFingerprinting = false
+    ogImage = 'og.png'
 
 [[menu.main]]
   name = 'Posts'

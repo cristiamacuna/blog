@@ -1,0 +1,15 @@
+{{- $desc := "" -}}
+{{- if .Description -}}
+{{- $desc = .Description | plainify -}}
+{{- else if eq .Kind "term" -}}
+{{- $desc = printf "Posts about %s: Kubernetes, k3s, and the homelab." .Title -}}
+{{- else if and (eq .Kind "taxonomy") (eq .Data.Plural "tags") -}}
+{{- $desc = "Topics across the homelab posts." -}}
+{{- else if and (eq .Kind "taxonomy") (eq .Data.Plural "series") -}}
+{{- $desc = "Longer writeups, read from the first part." -}}
+{{- else if or .IsPage .IsSection -}}
+{{- $desc = .Summary | plainify | default (printf "%s. %s" .Title site.Params.description) -}}
+{{- else -}}
+{{- $desc = site.Params.description -}}
+{{- end -}}
+{{- $desc -}}

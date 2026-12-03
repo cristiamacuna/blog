@@ -2,7 +2,7 @@
 title: "One IP to Rule Them All: HAProxy and Keepalived in Front of k3s"
 date: 2026-12-01
 draft: false
-description: "The first post in my k3s homelab series, which runs from an HA install to storage, GitOps, observability and security hardening. It starts with two load balancers sharing a VIP with HAProxy and Keepalived."
+description: "Two load balancers share one VIP with HAProxy and Keepalived, so the API and ingress survive a dead node. Part 1 of the k3s homelab."
 tags: ["k3s", "kubernetes", "homelab", "haproxy", "keepalived", "high-availability"]
 series: ["k3s Homelab"]
 ---

@@ -1,5 +1,5 @@
 ---
 title: "Archive"
 layout: "archives"
-summary: "archives"
+description: "Every post, newest first."
 ---

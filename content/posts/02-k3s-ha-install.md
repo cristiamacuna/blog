@@ -2,7 +2,7 @@
 title: "Building an HA k3s Homelab: Installing k3s with Embedded etcd"
 date: 2026-12-02
 draft: false
-description: "The second post in my k3s homelab series: a highly available k3s install with three servers on embedded etcd and two workers, all joining through the VIP from Post 1."
+description: "A highly available k3s install: three servers on embedded etcd, two workers, joined through the VIP from part 1."
 tags: ["k3s", "kubernetes", "homelab", "etcd", "high-availability", "installation"]
 series: ["k3s Homelab"]
 ---
